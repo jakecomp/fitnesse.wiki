@@ -72,4 +72,6 @@ Since we have branch protection on the master branch 2 approving reviews are nee
 
 Jakob also approves the changes and the pull request is now complete.
 
-# Team Work Log #
+# Team Work Log # 
+Below is the team work log for milestone 1. One Task is missing from the table below which is the research done to find our repo. This was done by all team members spanning several days. This task took approximately ~1 hour of work.
+![image](https://user-images.githubusercontent.com/44540913/155438468-d8fc7fea-b0d7-436b-95c8-4ce24efb396e.png)
