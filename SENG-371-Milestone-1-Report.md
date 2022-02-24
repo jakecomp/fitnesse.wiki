@@ -26,13 +26,41 @@ The next step involved creating two branches release and develop. After this we 
 
 #### The Master CI Workflow #### 
 
-The master CI workflow is triggered by 2 events: 
+The Master CI workflow is triggered by 2 events: 
 1. Push 
 2. Pull Requests  
 
 The workflow uses a build matrix on 2 versions of Ubuntu, namely versions 18.04 & 20.04. The workflow 
-then runs the gradle build script and runs all unit tests and acceptance tests. If the build, unit tests, and acceptance tests all run and execute properly the workflow job is considered successful.    
+then runs the gradle build script and runs all unit tests and acceptance tests. If the build, unit tests, and acceptance tests all run and execute properly the workflow job is considered successful. 
 
-# CI Workflow Example # 
+#### The Develop CI Workflow ####  
+
+Much like the master CI workflow the develop workflow is triggered by 2 events: 
+1. Push 
+2. Pull Requests 
+
+The breakdown of the develop CI workflow is the same as the master workflow where a build matrix is used on 2 versions of Ubuntu and the workflow runs all build, unit test, and acceptance test scripts via gradle. 
+
+### What Challenges Did You Experience? ### 
+
+#### Deprecated Gradle Versions #### 
+When starting to create the various workflows we encountered a few errors regarding the gradle version which was used to run the build and test scripts of the project. We originally used a template to start creating our workflows which used Gradle 7.0 but our project used version 6.8.2 which caused few errors. We solved this by ensuring that the gradle version run on the workflow was the same version used in our project gradle scripts. 
+
+#### Java 11+ Won't Compile #### 
+During the development of workflows we found out that our project would not compile for Java 11 or newer versions. When investigating this issue we originally tried making the code in our forked repo compatible with newer versions of Java. This quickly became a daunting task however due to the size of the project and the limited time to complete milestone 1. Since this error is an open issue on the main FitNesse project we decided it would be best just to run the project using Java 8. 
+
+# CI Workflow Example #  
+Here we provide a simple example of how our workflows would work for a development cycle. Josh has decided to add a text file to the develop branch and pushes up these changes. This push automatically triggers the develop CI to run as shown below: 
+
+Josh pushes up a text file on develop which triggers the develop workflow
+![image](https://user-images.githubusercontent.com/44540913/155436598-3cd75630-584a-4eb9-ae88-f50ad85fbdc4.png) 
+ 
+![image](https://user-images.githubusercontent.com/44540913/155436652-a66d8408-304e-46b6-b5cb-0eadfad6544e.png) 
+
+A breakdown of the workflow jobs being run
+![image](https://user-images.githubusercontent.com/44540913/155436769-f26e2cf6-192e-4cd2-848e-5e5455945015.png) 
+
+A breakdown of the build matrix
+![image](https://user-images.githubusercontent.com/44540913/155436823-03182e31-bfaa-4a1d-886d-5ae1595d1507.png)
 
 # Team Work Log #
