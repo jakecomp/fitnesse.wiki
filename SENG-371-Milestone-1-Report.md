@@ -61,6 +61,15 @@ A breakdown of the workflow jobs being run
 ![image](https://user-images.githubusercontent.com/44540913/155436769-f26e2cf6-192e-4cd2-848e-5e5455945015.png) 
 
 A breakdown of the build matrix
-![image](https://user-images.githubusercontent.com/44540913/155436823-03182e31-bfaa-4a1d-886d-5ae1595d1507.png)
+![image](https://user-images.githubusercontent.com/44540913/155436823-03182e31-bfaa-4a1d-886d-5ae1595d1507.png) 
+
+Josh then creates a pull request to master which triggers both workflows 
+![image](https://user-images.githubusercontent.com/44540913/155437674-7e4e34ed-1c60-4c6c-8e42-a4dfe7bde7be.png) 
+
+Since we have branch protection on the master branch 2 approving reviews are needed. Ed views the changes and approves them. 
+![image](https://user-images.githubusercontent.com/44540913/155437821-15221587-2a98-427d-a458-e1f79c970d83.png) 
+![image](https://user-images.githubusercontent.com/44540913/155437846-426a0c55-2e48-4a69-a17e-0b77812a572e.png)  
+
+Jakob also approves the changes and the pull request is now complete.
 
 # Team Work Log #
