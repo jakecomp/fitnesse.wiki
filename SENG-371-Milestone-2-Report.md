@@ -3,14 +3,18 @@ As mentioned in the first milestone report, Fitnesse is a Java web based testing
 
 # Code Smells #
 ![image](https://user-images.githubusercontent.com/44540913/158478790-dd701dd4-81a0-41c5-8878-8819cf566eb3.png)  
-Image Credit: https://www.emoji.com/brand-icons/icons/face+smelling+stench-emoji-5484/ 
+Image Credit: https://www.emoji.com/brand-icons/icons/face+smelling+stench-emoji-5484/  
+
+## Bloaters: Large Classes and Methods ##  
+In this repo we found multiple instances of bloater code smells.
 
 ## Dispensables: Duplicate Code ## 
-Throughout the repo we found a number of Dispensables code smells, mainly duplicate code. In class we learned that duplicate code is defined as identical (or very similar) code in multiple locations. To identify this code smell we used both manual inspection, and using the 'Analyze Code' function on Intellij. Once we found duplicate code we utilized some popular refactor functions on intellij including the 'Extract Method' which was particularly useful for handling a lot of duplicate code we found. 
+Throughout the repo we found a number of Dispensables code smells, mainly duplicate code. In class we learned that duplicate code is defined as identical (or very similar) code in multiple locations of the software project. To identify this code smell we used both manual inspection, and using the 'Analyze Code' function on Intellij. Once we found duplicate code we utilized some popular refactor functions on intellij including the 'Extract Method' which was particularly useful for handling a lot of duplicate code we found. 
  
 ### Refactoring of Duplicate Code ### 
-1. Issue #16 (Repeated if checks) 
-For this refactoring, we found duplicate code in the form of multiple if statements in the TypeAdapter.java file which is shown by the image below:  
+1. Issue #16 (Repeated if checks)  
+
+For this refactoring, we found duplicate code in the form of multiple if statements in the TypeAdapter.java file which is shown by the image below. The reason why this line of code is considered duplicate code is because there are many lines of code which returns the same value. This is also a non-ideal design because if more 'true' states where to be added, additional if statements would be required which has an impact on code scalability and maintenance. This design is also hard to read when initially trying to understand what is going.
 
 ![image](https://user-images.githubusercontent.com/44540913/158508481-18884cc6-e9ad-4344-9bee-8a854977e851.png) 
 
@@ -38,9 +42,15 @@ To tackle this code smell we planned on again extracting out the conditional sta
 
 This refactoring greatly improves on readability and helping other engineers understanding/maintaining the class in future work. To ensure that the refactored ContextConfiguartor.java file we ran the provided unit tests for this class as shown below: 
 
-![image](https://user-images.githubusercontent.com/44540913/158511979-7c760061-c8d1-4d54-91b6-2265eedd3031.png)  
+![image](https://user-images.githubusercontent.com/44540913/158511979-7c760061-c8d1-4d54-91b6-2265eedd3031.png)   
 
-3. Issue #15 (fitnesse.java) 
+
+# Work Log # 
+
+The work log for our team can be seen by the table below: 
+
+![image](https://user-images.githubusercontent.com/44540913/158513953-fc7ae829-6b4d-4453-b58c-cf6486efaf2a.png)
+
 
 
 
