@@ -64,7 +64,9 @@ We originally examined the TypeAdapter class as a potential bloater code smell, 
 
 ![image](https://user-images.githubusercontent.com/44540913/158899799-b469c358-f8d6-4fb4-87f5-9fe82710191b.png) 
 
-As we can there is an excessive amount of if statements just to determine which type has been passed, and return a typeAdapter for that specific type. This code is not very scalable since if additional types are supported in the future one would have to create an additional if statement to return a typeAdapter of that type. This code also lacks readability which hinders how well developers are able to maintain this code. 
+As we can there is an excessive amount of if statements just to determine which type has been passed, and return a typeAdapter for that specific type. This code is not very scalable since if additional types are supported in the future one would have to create an additional if statement to return a typeAdapter of that type. This code also lacks readability which hinders how well developers are able to maintain this code.  
+
+### JOSH WRITE REASONING HERE ###
 
 
 3. Issue #12 (ContextConfigurator.java) 
