@@ -8,7 +8,34 @@ Image Credit: https://www.emoji.com/brand-icons/icons/face+smelling+stench-emoji
 ## Bloaters: Large Classes and Methods ##  
 In this repo we found multiple instances of bloaters. As defined in class, a bloater is one segment of code (like a class or method) which is excessively large because it is attempting to do too much. An example of this is a class which is performing a large amount of tasks which could be easily separated into multiple classes focusing on one specific task. These code smells negatively impact software development as bloaters are often hard to test because they perform so many different jobs, hard to read because of the sure size, and hard to maintain because it is difficult to keep tracks of all the jobs the class/method is doing.  
 
-There are multiple solutions when dealing with bloaters, one of the most common being extracting class/methods out of the bloater in order to reduce the overall size of the software in question in order to improve readability and maintainability. This is the solution we commonly pursued when we encountered bloaters.
+There are multiple solutions when dealing with bloaters, one of the most common being extracting class/methods out of the bloater in order to reduce the overall size of the software in question in order to improve readability and maintainability. This is the solution we commonly pursued when we encountered bloaters. 
+
+## Refactoring of Bloated Code ## 
+1. Issue #10 (Fixture.java) 
+
+This bloater class we identified by manually examining the Fixture.java file. We noticed multiple comments within the Fixture class from other developers which stated that this class needs to be made smaller as shown by the image below  
+
+![image](https://user-images.githubusercontent.com/44540913/158886828-0938c509-b954-4d2b-83dc-6f385fa313f4.png) 
+
+Further examining the class we observed that there exists a class within the Fixture class with of significant size. This class is the CellComparator class, and we also seen another comment by previous developers stating that this class should be extracted out of the Fixture class as shown below: 
+
+![image](https://user-images.githubusercontent.com/44540913/158887485-2257279e-4f24-4057-a0ea-a547bfb08b97.png) 
+
+Upon looking through some of the issues in the original repo, we found that a few developers where thinking of other possible uses of the CellComparator class outside of Fixture class so we decided it was appropriate to extract this class out of the Fixture class. By not refactoring this class, it could cause a bottleneck in future work as any new features to be added to CellComparator could be hard to test due to the increasing complexity of the Fixture class and test suite, and it would make the overall class even more difficult to understand.
+
+The plan for this refactoring was extract the CellComparator class out of the Fixture class. We used the 'Analyze Code' function from Intellij so determine if any other classes use the CellComparator functionality. We noticed that within the Fixture class the method that uses the CellComparator is a private void method. Since this was the case, we decided to keep the refactoring from becoming excessively large, that we will extract the CellComparator out of the class and great a getter method for retrieving an instance of the CellComparator and not worry about other classes that use the Fixture class because the scope of CellComparator is contained within the Fixture class. It appears that future work is coming that will change how CellComparator is used within the Fixture class and other classes but this has yet to happen. 
+ 
+With the aid of Intellij we safely extracted CellComparator into it's own class and created a get method in the Fixture class as shown by the images below: 
+
+![image](https://user-images.githubusercontent.com/44540913/158892360-e26ae4a5-40e8-4d81-8fd1-71841d0d3d1a.png)  
+
+![image](https://user-images.githubusercontent.com/44540913/158894194-e96aa1d1-b4aa-4b5e-85a6-52eeb5355788.png) 
+
+During the refactoring we also removed some temporary null values passed to the CellComparator class which were redundant in order to further improve code quality/readability.  
+
+In order to test that our refactored code still exhibits the correct behaviour we ran the FixtureTest.java file since currently the use CellComparator is contained within Fixture. As shown below we can see that all tests passed, which provides confidence that our refactored code is correct. 
+
+![image](https://user-images.githubusercontent.com/44540913/158895168-8c7664c3-8e4e-4a77-a8d9-a04344d2bad8.png)
 
 ## Dispensables: Duplicate Code ## 
 Throughout the repo we found a number of Dispensables code smells, mainly duplicate code. In class we learned that duplicate code is defined as identical (or very similar) code in multiple locations of the software project. To identify this code smell we used both manual inspection, and using the 'Analyze Code' function on Intellij. Once we found duplicate code we utilized some popular refactor functions on intellij including the 'Extract Method' which was particularly useful for handling a lot of duplicate code we found. 
