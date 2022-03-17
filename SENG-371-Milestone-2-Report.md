@@ -6,7 +6,9 @@ As mentioned in the first milestone report, Fitnesse is a Java web based testing
 Image Credit: https://www.emoji.com/brand-icons/icons/face+smelling+stench-emoji-5484/  
 
 ## Bloaters: Large Classes and Methods ##  
-In this repo we found multiple instances of bloater code smells.
+In this repo we found multiple instances of bloaters. As defined in class, a bloater is one segment of code (like a class or method) which is excessively large because it is attempting to do too much. An example of this is a class which is performing a large amount of tasks which could be easily separated into multiple classes focusing on one specific task. These code smells negatively impact software development as bloaters are often hard to test because they perform so many different jobs, hard to read because of the sure size, and hard to maintain because it is difficult to keep tracks of all the jobs the class/method is doing.  
+
+There are multiple solutions when dealing with bloaters, one of the most common being extracting class/methods out of the bloater in order to reduce the overall size of the software in question in order to improve readability and maintainability. This is the solution we commonly pursued when we encountered bloaters.
 
 ## Dispensables: Duplicate Code ## 
 Throughout the repo we found a number of Dispensables code smells, mainly duplicate code. In class we learned that duplicate code is defined as identical (or very similar) code in multiple locations of the software project. To identify this code smell we used both manual inspection, and using the 'Analyze Code' function on Intellij. Once we found duplicate code we utilized some popular refactor functions on intellij including the 'Extract Method' which was particularly useful for handling a lot of duplicate code we found. 
