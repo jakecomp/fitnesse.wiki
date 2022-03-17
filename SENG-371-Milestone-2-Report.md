@@ -6,9 +6,9 @@ As mentioned in the first milestone report, Fitnesse is a Java web based testing
 Image Credit: https://www.emoji.com/brand-icons/icons/face+smelling+stench-emoji-5484/  
 
 ## Bloaters: Large Classes and Methods ##  
-In this repo we found multiple instances of bloaters. As defined in class, a bloater is one segment of code (like a class or method) which is excessively large because it is attempting to do too much. An example of this is a class which is performing a large amount of tasks which could be easily separated into multiple classes focusing on one specific task. These code smells negatively impact software development as bloaters are often hard to test because they perform so many different jobs, hard to read because of the sure size, and hard to maintain because it is difficult to keep tracks of all the jobs the class/method is doing.  
+As defined in class, a bloater is one segment of code (like a class or method) which is excessively large because it is attempting to do too much. An example of this is a class which is performing a large amount of tasks which could be easily separated into multiple classes focusing on one specific task. These code smells negatively impact software development as bloaters are often hard to test because they perform so many different jobs, hard to read because of the sure size, and hard to maintain because it is difficult to keep tracks of all the jobs the class/method is doing.  
 
-There are multiple solutions when dealing with bloaters, one of the most common being extracting class/methods out of the bloater in order to reduce the overall size of the software in question in order to improve readability and maintainability. This is the solution we commonly pursued when we encountered bloaters. 
+There are multiple solutions when dealing with bloaters, one of the most common being extracting class/methods out of the bloater in order to reduce the overall size of the software in question in order to improve readability and maintainability. This is the solution we used with the bloater class we identified. 
 
 ## Refactoring of Bloated Code ## 
 1. Issue #10 (Fixture.java) 
@@ -55,11 +55,19 @@ The refactored code resulted in better readability as well as scalability, as it
 
 To confirm that this refactored solution still worked properly within the entire project we ran the unit tests originally provided in the repo which covered our new refactored TypeAdapter.java file as shown by the image below:  
 
-![image](https://user-images.githubusercontent.com/44540913/158509059-f58c517a-b684-4207-9142-d14435d4c758.png)   
+![image](https://user-images.githubusercontent.com/44540913/158509059-f58c517a-b684-4207-9142-d14435d4c758.png)    
+
+2. Issue #11 (TypeAdapter.java) 
+NOTE: We attempted to refactor the excessive amount of if statements within adaptFor method inside the TypeAdapter class. Sadly due to the time limitations placed on this milestone we were unsuccessful in providing a refactored solution that passed all related unit tests provided by the repo, however we believe it is important to discuss the code smell, and the approach we took to refactor this method.  
+
+We originally examined the TypeAdapter class as a potential bloater code smell, however during further examination we observed a duplicate code smell in the form of excessive if statements within the adaptFor method as shown by the image below: 
+
+![image](https://user-images.githubusercontent.com/44540913/158899799-b469c358-f8d6-4fb4-87f5-9fe82710191b.png) 
+
+As we can there is an excessive amount of if statements just to determine which type has been passed, and return a typeAdapter for that specific type. This code is not very scalable since if additional types are supported in the future one would have to create an additional if statement to return a typeAdapter of that type. This code also lacks readability which hinders how well developers are able to maintain this code. 
 
 
-
-2. Issue #12 (ContextConfigurator.java) 
+3. Issue #12 (ContextConfigurator.java) 
 This refactoring was similar to the one shown above where we have multiple lines of code performing very similar tasks, namely the 2 if statements in under the 'CONTEXT_ROOT' case as shown below: 
 
 
