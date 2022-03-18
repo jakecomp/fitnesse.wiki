@@ -113,7 +113,7 @@ Of course we want to verify that our refactored code is still working correctly.
 ![image](https://user-images.githubusercontent.com/44540913/158940724-9f941e4d-9f1a-46dc-8f56-ef074b577cf6.png) 
 
 
-### 4. Issue #18 (Comment.java) ### 
+### 5. Issue #18 (Comment.java) ### 
 
 This refactoring focuses on dead code. The code in question is the Comment class. We identified this code smell by manual inspection as we could see that this class is contained no logic. Upon further inspection with our IDE we found that no other classes use this class which provides further evidence that we are dealing with a dead code smell. This class is shown in the image below: 
 
