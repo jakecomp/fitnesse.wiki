@@ -37,25 +37,6 @@ In order to test that our refactored code still exhibits the correct behaviour w
 
 ![image](https://user-images.githubusercontent.com/44540913/158895168-8c7664c3-8e4e-4a77-a8d9-a04344d2bad8.png) 
 
-### 2. Issue #15 (FitNesse.java) ### 
-
-This code smell we did not immediately identify as a bloater as the method we where looking at did not seem excessive in size. With the aid of the 'Analyze Code' function in Intellij however, we seen that some logic could be extracted from the executeSingleCommand method within the FitNesse class as shown below. 
-
-![image](https://user-images.githubusercontent.com/44540913/158939491-633a0ae9-bd58-4d57-8fd7-987b0dcb3002.png)
-
-Upon discussion with the group it was agreed upon that this method was performing more tasks than it needed to, especially regarding creating a Response object. We also believe that my extracting out a getResponder method from the executeSingleCommand method that we could avoid another possible code smell from happening...duplicate code. If for some reason, other methods also needed to get a Response object in future development, and those methods create the Response object directly that would in turn cause a duplicate code smell. By extracting the getResponder method from the executeSingleCommand method we can be proactive in avoid future code smells. 
-
-The plan for refactoring was to use our IDE to safely extract the getResponder method out. The final results of our refactoring is shown by the image below: 
-
-![image](https://user-images.githubusercontent.com/44540913/158940275-90123203-f65d-48e6-bc9f-07c5af7e6387.png) 
-
-Of course we want to verify that our refactored code is still working correctly. We found the FitNesseExpediterTest which provides test coverage of our refactored method. Our refactored code was deemed to be correct as shown by the test results below: 
-
-![image](https://user-images.githubusercontent.com/44540913/158940724-9f941e4d-9f1a-46dc-8f56-ef074b577cf6.png)
-
-
-
-
 
 ## Dispensables: Duplicate Code ## 
 Throughout the repo we found a number of Dispensables code smells, mainly duplicate code. In class we learned that duplicate code is defined as identical (or very similar) code in multiple locations of the software project. To identify this code smell we used both manual inspection, and using the 'Analyze Code' function on Intellij. Once we found duplicate code we utilized some popular refactor functions on intellij including the 'Extract Method' which was particularly useful for handling a lot of duplicate code we found. 
@@ -111,14 +92,40 @@ In order to improve the readability of this code segment we decided we could ext
 
 To verify that the refactored was working properly and as indented we made use of the ContextConfiguratorTest class which specifically test our refactored solution as shown by the image below.
 
-![image](https://user-images.githubusercontent.com/44540913/158511979-7c760061-c8d1-4d54-91b6-2265eedd3031.png)   
+![image](https://user-images.githubusercontent.com/44540913/158511979-7c760061-c8d1-4d54-91b6-2265eedd3031.png)    
+
+### 4. Issue #15 (FitNesse.java) ### 
+
+This code smell we found with the aid of the 'Analyze Code' of our IDE which identified duplicate logic within the FitNesse class. The duplicate logic is shown in both the executeSingleCommand and createGoodResponse methods. These methods both manually create a responder object which our IDE highlighted. The two methods are shown in the images below.
+
+![image](https://user-images.githubusercontent.com/44540913/158939491-633a0ae9-bd58-4d57-8fd7-987b0dcb3002.png) 
+![image](https://user-images.githubusercontent.com/44540913/158941608-f527ca90-0406-4e97-b3a1-4060c0c0805a.png)
 
 
-  
+Upon discussion with the group it was agreed that this was an instance of duplicate code, especially regarding creating a responder object. We also believe that my extracting out a getResponder method from the methods would even more duplicate code being created. By extracting out a method for getting the responder object, we make improve the overall code readability as maintainability. If in future work changes are done to how responder objects are created, a developer would possibly have to manually check all places where a responder object is used within the class, instead of only having to deal with a single get method.
 
-### 4. Issue #17 (FitNesse.java) ### 
+The plan for refactoring was to use our IDE to safely extract the getResponder method out. The final results of our refactoring is shown by the image below: 
 
-This refactoring focuses on dead code. The code in question is the Comment class. We identified this code smell by manual inspection as we could see that this class is contained no logic. Upon further inspection with our IDE we found that no other classes use this class which provides further evidence that we are dealing with a dead code smell.
+![image](https://user-images.githubusercontent.com/44540913/158940275-90123203-f65d-48e6-bc9f-07c5af7e6387.png) 
+
+Of course we want to verify that our refactored code is still working correctly. We found the FitNesseExpediterTest which provides test coverage of our refactored method. Our refactored code was deemed to be correct as shown by the test results below: 
+
+![image](https://user-images.githubusercontent.com/44540913/158940724-9f941e4d-9f1a-46dc-8f56-ef074b577cf6.png) 
+
+
+### 4. Issue #18 (Comment.java) ### 
+
+This refactoring focuses on dead code. The code in question is the Comment class. We identified this code smell by manual inspection as we could see that this class is contained no logic. Upon further inspection with our IDE we found that no other classes use this class which provides further evidence that we are dealing with a dead code smell. This class is shown in the image below: 
+
+![image](https://user-images.githubusercontent.com/44540913/158942961-0f0170eb-7021-43bb-820d-447f9cb59272.png) 
+
+As one can clearly see, this class contains no logic. Looking at the commit history of this class we observed that this file was last edited in 2008, so after a brief discussion we agreed that no future work is being planned in this class and that it was safe to delete. By removing dead code we save space within our repo and also cut down on unnecessary clutter, which makes the overall repo easier to navigate and understand. 
+
+We used Intellij's safe delete class to safely remove the class by first ensuring that no other classes was using the Comment class. To ensure that our overall code base was still working properly we ran all of the tests within the repo on our local machine, and then automatically thanks to the workflows we have setup during the last milestone assignment. As we can see from the image below, our overall code base appears to still be behaving properly, which provides confidence that removing the dead Comment class was correctly done. 
+
+
+![image](https://user-images.githubusercontent.com/44540913/158943534-ff200653-25c4-4f4c-9b80-13863871b16f.png)
+
 
 
 # Work Log # 
