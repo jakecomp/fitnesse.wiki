@@ -55,22 +55,32 @@ The refactored code resulted in better readability as well as scalability, as it
 
 To confirm that this refactored solution still worked properly within the entire project we ran the unit tests originally provided in the repo which covered our new refactored TypeAdapter.java file as shown by the image below:  
 
-![image](https://user-images.githubusercontent.com/44540913/158509059-f58c517a-b684-4207-9142-d14435d4c758.png)    
+![image](https://user-images.githubusercontent.com/44540913/158509059-f58c517a-b684-4207-9142-d14435d4c758.png)     
 
-2. Issue #11 (TypeAdapter.java) 
+
+2. Issue #11 (TypeAdapter.java)  
+
 NOTE: We attempted to refactor the excessive amount of if statements within adaptFor method inside the TypeAdapter class. Sadly due to the time limitations placed on this milestone we were unsuccessful in providing a refactored solution that passed all related unit tests provided by the repo, however we believe it is important to discuss the code smell, and the approach we took to refactor this method.  
 
 We originally examined the TypeAdapter class as a potential bloater code smell, however during further examination we observed a duplicate code smell in the form of excessive if statements within the adaptFor method as shown by the image below: 
 
 ![image](https://user-images.githubusercontent.com/44540913/158899799-b469c358-f8d6-4fb4-87f5-9fe82710191b.png) 
 
-As we can there is an excessive amount of if statements just to determine which type has been passed, and return a typeAdapter for that specific type. This code is not very scalable since if additional types are supported in the future one would have to create an additional if statement to return a typeAdapter of that type. This code also lacks readability which hinders how well developers are able to maintain this code.  
+As we can there is an excessive amount of if statements just to determine which type has been passed, and return a typeAdapter for that specific type. This code is not very scale-able since if additional types are supported in the future one would have to create an additional if statement to return a typeAdapter of that type. This code also lacks readability which hinders how well developers are able to maintain this code.  
 
-### JOSH WRITE REASONING HERE ###
+We attempted to consolidate all the multiple if statements into their own methods. An example of the methods we tried to implement is shown below:  
+
+![image](https://user-images.githubusercontent.com/44540913/158931854-c374cc6d-6007-46a0-899c-646a0d6b866b.png)
 
 
-3. Issue #12 (ContextConfigurator.java) 
-This refactoring was similar to the one shown above where we have multiple lines of code performing very similar tasks, namely the 2 if statements in under the 'CONTEXT_ROOT' case as shown below: 
+Sadly, this proved more difficult than expected. When attempting to refactor we ran into particular difficulty with differentiating primitive types from class types (Like int vs Integer) when we ran the tests, especially with the refactoring for accepting arrays, as arrays can be of multiple types. After talking with Jens, we decided to move on from this segment of code we were attempting to refactor given the time constraints for this milestone. We are confident that with more time we would have been successful in refactoring this code segment, but the time spent on trying to get this segment of code to work properly was starting to impact our other refactoring issues. 
+
+We wanted to mention this code smell in our report as it was a good learning opportunity for the entire team, even though it did not end successfully.
+
+
+3. Issue #12 (ContextConfigurator.java)  
+
+This refactoring
 
 
 ![image](https://user-images.githubusercontent.com/44540913/158510590-7fab20ae-5bb6-415a-b681-e73094619e0f.png)  
