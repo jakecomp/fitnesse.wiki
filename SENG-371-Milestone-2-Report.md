@@ -11,7 +11,7 @@ As defined in class, a bloater is one segment of code (like a class or method) w
 There are multiple solutions when dealing with bloaters, one of the most common being extracting class/methods out of the bloater in order to reduce the overall size of the software in question in order to improve readability and maintainability. This is the solution we used with the bloater class we identified. 
 
 ## Refactoring of Bloated Code ## 
-1. Issue #10 (Fixture.java) 
+### 1. Issue #10 (Fixture.java) ###
 
 This bloater class we identified by manually examining the Fixture.java file. We noticed multiple comments within the Fixture class from other developers which stated that this class needs to be made smaller as shown by the image below  
 
@@ -35,13 +35,33 @@ During the refactoring we also removed some temporary null values passed to the 
 
 In order to test that our refactored code still exhibits the correct behaviour we ran the FixtureTest.java file since currently the use CellComparator is contained within Fixture. As shown below we can see that all tests passed, which provides confidence that our refactored code is correct. 
 
-![image](https://user-images.githubusercontent.com/44540913/158895168-8c7664c3-8e4e-4a77-a8d9-a04344d2bad8.png)
+![image](https://user-images.githubusercontent.com/44540913/158895168-8c7664c3-8e4e-4a77-a8d9-a04344d2bad8.png) 
+
+### 2. Issue #15 (FitNesse.java) ### 
+
+This code smell we did not immediately identify as a bloater as the method we where looking at did not seem excessive in size. With the aid of the 'Analyze Code' function in Intellij however, we seen that some logic could be extracted from the executeSingleCommand method within the FitNesse class as shown below. 
+
+![image](https://user-images.githubusercontent.com/44540913/158939491-633a0ae9-bd58-4d57-8fd7-987b0dcb3002.png)
+
+Upon discussion with the group it was agreed upon that this method was performing more tasks than it needed to, especially regarding creating a Response object. We also believe that my extracting out a getResponder method from the executeSingleCommand method that we could avoid another possible code smell from happening...duplicate code. If for some reason, other methods also needed to get a Response object in future development, and those methods create the Response object directly that would in turn cause a duplicate code smell. By extracting the getResponder method from the executeSingleCommand method we can be proactive in avoid future code smells. 
+
+The plan for refactoring was to use our IDE to safely extract the getResponder method out. The final results of our refactoring is shown by the image below: 
+
+![image](https://user-images.githubusercontent.com/44540913/158940275-90123203-f65d-48e6-bc9f-07c5af7e6387.png) 
+
+Of course we want to verify that our refactored code is still working correctly. We found the FitNesseExpediterTest which provides test coverage of our refactored method. Our refactored code was deemed to be correct as shown by the test results below: 
+
+![image](https://user-images.githubusercontent.com/44540913/158940724-9f941e4d-9f1a-46dc-8f56-ef074b577cf6.png)
+
+
+
+
 
 ## Dispensables: Duplicate Code ## 
 Throughout the repo we found a number of Dispensables code smells, mainly duplicate code. In class we learned that duplicate code is defined as identical (or very similar) code in multiple locations of the software project. To identify this code smell we used both manual inspection, and using the 'Analyze Code' function on Intellij. Once we found duplicate code we utilized some popular refactor functions on intellij including the 'Extract Method' which was particularly useful for handling a lot of duplicate code we found. 
  
 ### Refactoring of Duplicate Code ### 
-1. Issue #16 (Repeated if checks)  
+### 1. Issue #16 (Repeated if checks)  ###
 
 For this refactoring, we found duplicate code in the form of multiple if statements in the TypeAdapter.java file which is shown by the image below. The reason why this line of code is considered duplicate code is because there are many lines of code which returns the same value. This is also a non-ideal design because if more 'true' states where to be added, additional if statements would be required which has an impact on code scalability and maintenance. This design is also hard to read when initially trying to understand what is going.
 
@@ -58,7 +78,7 @@ To confirm that this refactored solution still worked properly within the entire
 ![image](https://user-images.githubusercontent.com/44540913/158509059-f58c517a-b684-4207-9142-d14435d4c758.png)     
 
 
-2. Issue #11 (TypeAdapter.java)  
+### 2. Issue #11 (TypeAdapter.java) ###
 
 NOTE: We attempted to refactor the excessive amount of if statements within adaptFor method inside the TypeAdapter class. Sadly due to the time limitations placed on this milestone we were unsuccessful in providing a refactored solution that passed all related unit tests provided by the repo, however we believe it is important to discuss the code smell, and the approach we took to refactor this method.  
 
@@ -78,20 +98,27 @@ Sadly, this proved more difficult than expected. When attempting to refactor we 
 We wanted to mention this code smell in our report as it was a good learning opportunity for the entire team, even though it did not end successfully.
 
 
-3. Issue #12 (ContextConfigurator.java)  
+### 3. Issue #12 (ContextConfigurator.java) ### 
 
-This refactoring
+This code smell we identified with the use of the 'Analyze Code' function with Intellij. The code in question is the switch statements in the ContextConfigurator class shown below. Under the 'CONTEXT_ROOT' case we see duplicate logic in the form of multiple if statements which falls in line with the duplicate code smell. The if statements within the switch case make it difficult to understand what exactly the logic is behind the code. 
 
+![image](https://user-images.githubusercontent.com/44540913/158937797-c2b7c08a-aee8-40f1-90b0-49165c96491f.png) 
 
-![image](https://user-images.githubusercontent.com/44540913/158510590-7fab20ae-5bb6-415a-b681-e73094619e0f.png)  
+In order to improve the readability of this code segment we decided we could extract the logic from the if statements into a method. To do this we used the 'Extract Method' feature from our IDE. By extracting out a method, we improve the overall code readability which in turn provides easier to maintain code for future developers. During our refactoring we found we could further extract some methods, namely the `isRootEnds()` and `isRootStarts()` functions. We decided to further extract these two functions as it again improves on overall code readability.
 
-To tackle this code smell we planned on again extracting out the conditional statements and decomposing it into two methods. To perform this refactoring we used the 'Extract Method' function from Intellij which resulted in the refactored solution shown below: 
 
 ![image](https://user-images.githubusercontent.com/44540913/158511464-cdebebba-0751-47a0-9ec2-5da1a5da76ac.png) 
 
-This refactoring greatly improves on readability and helping other engineers understanding/maintaining the class in future work. To ensure that the refactored ContextConfiguartor.java file we ran the provided unit tests for this class as shown below: 
+To verify that the refactored was working properly and as indented we made use of the ContextConfiguratorTest class which specifically test our refactored solution as shown by the image below.
 
 ![image](https://user-images.githubusercontent.com/44540913/158511979-7c760061-c8d1-4d54-91b6-2265eedd3031.png)   
+
+
+  
+
+### 4. Issue #17 (FitNesse.java) ### 
+
+This refactoring focuses on dead code. The code in question is the Comment class. We identified this code smell by manual inspection as we could see that this class is contained no logic. Upon further inspection with our IDE we found that no other classes use this class which provides further evidence that we are dealing with a dead code smell.
 
 
 # Work Log # 
