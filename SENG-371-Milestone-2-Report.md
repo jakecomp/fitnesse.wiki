@@ -1,5 +1,5 @@
 # Introduction # 
-As mentioned in the first milestone report, Fitnesse is a Java web based testing suite.  
+As mentioned in the first milestone report, Fitnesse is a Java web based testing suite. The overall goal of Fitnesse is for all stakeholders to observe/test how the desired software should work, to how it actually works. The creator of this repo Robert Martin (aka "Uncle Bob") is a well known software engineer who wrote the book "Clean Code" and is a big supporter of test driven development. 
 
 # Code Smells #
 ![image](https://user-images.githubusercontent.com/44540913/158478790-dd701dd4-81a0-41c5-8878-8819cf566eb3.png)  
