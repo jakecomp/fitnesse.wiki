@@ -94,7 +94,7 @@ To verify that the refactored was working properly and as indented we made use o
 
 ![image](https://user-images.githubusercontent.com/44540913/158511979-7c760061-c8d1-4d54-91b6-2265eedd3031.png)    
 
-### 4. Issue #15 (FitNesse.java) ### 
+### 4. Issue #17 (FitNesse.java) ### 
 
 This code smell we found with the aid of the 'Analyze Code' of our IDE which identified duplicate logic within the FitNesse class. The duplicate logic is shown in both the executeSingleCommand and createGoodResponse methods. These methods both manually create a responder object which our IDE highlighted. The two methods are shown in the images below.
 
