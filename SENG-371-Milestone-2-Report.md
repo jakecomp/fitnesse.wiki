@@ -128,7 +128,7 @@ We used Intellij's safe delete class to safely remove the class by first ensurin
 
 # Conclusion # 
 
-In conclusion we were able to perform multiple refactorings within the fitnesse repo. Sadly not all refactoring where successful, especially the adaptFor method within the TypeAdapter class. The amount of time we spent on attempting to refactor this method had a negative impact on some of the other refactorins we attempted due to the time constraints of this project. 
+In conclusion we were able to perform multiple refactorings within the fitnesse repo. Sadly not all refactoring tasks was done successfully, especially the adaptFor method within the TypeAdapter class. The amount of time we spent on attempting to refactor this method had a negative impact on some of the other refactorins we attempted due to the time constraints of this project. 
 
 Reflecting on the work we did, we believe we should have moved on earlier from the adaptFor method to find other code that needed to be refactored, however our team did get a good learning experience from the overall process. In the end we were able to perform 5 complete refactoring tasks and verify our solutions with the provided unit tests within the repo.
 
