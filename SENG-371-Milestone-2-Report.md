@@ -134,9 +134,10 @@ Reflecting on the work we did, we believe we should have moved on earlier from t
 
 # Work Log # 
 
-The work log for our team can be seen by the table below: 
+The work log for our team can be seen by the table below. Most (if not all) work was done as a group to ensure that everyone contributed equal amount of work. It's difficult to gauge the amount of time spent on each task since most of the time the work spanned over a few days. The approximated total hours of work is 20 hours.
 
-![image](https://user-images.githubusercontent.com/44540913/158513953-fc7ae829-6b4d-4453-b58c-cf6486efaf2a.png)
+![image](https://user-images.githubusercontent.com/44540913/158972009-8da203df-8bb5-44ed-9f4d-8ac6e989bcf0.png)
+
 
 
 
